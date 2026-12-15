@@ -45,7 +45,10 @@ Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1
      3. **Slot 3 (US West / Evening):** `21:00 UTC` (`02:30 IST`)
      4. **Slot 4 (APAC / India Morning):** `03:30 UTC` (`09:00 IST`)
 7. **Mandatory Post-Upload Disk Cleanup:**
-   - Immediately after verifying all 4 reels are published/scheduled on `@valrendglobal`, **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
+   - Immediately after verifying all 4 reels are published/scheduled on `@valrendglobal` (or LinkedIn Company Page), **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
+8. **LinkedIn Company Page Publishing (`Safari` + `osascript`):**
+   - When publishing to LinkedIn, post **ONLY** on the company page admin dashboard: `https://www.linkedin.com/company/143684970/admin/dashboard/` (never on the personal profile).
+   - Operate **Safari** via `osascript` (`do JavaScript` + macOS file chooser `Cmd+Shift+G` for the `.mp4` video upload), attach the `1440x1080` @ 60fps MP4 video and ultra-human zero-em-dash commentary (including `Voice credit: Fireship` and verified source facts), and schedule/publish across the global windows before running `cleanup`.
 
 ## Quick Execution
 ```bash
