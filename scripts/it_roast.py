@@ -211,7 +211,7 @@ def _build_ass(text: str, headline: str, duration: float, out_ass: Path) -> None
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-        f"Dialogue: 1,0:00:00.00,{_fmt_ass_time(duration)},Brand,,0,0,0,,IT ROAST NEWS // LIVE DATA",
+        f"Dialogue: 1,0:00:00.00,{_fmt_ass_time(duration)},Brand,,0,0,0,,AI IT NEWS // LIVE DATA",
         f"Dialogue: 1,0:00:00.00,{_fmt_ass_time(duration)},Headline,,0,0,0,,{safe_headline}",
     ]
     for idx, chunk in enumerate(chunks):

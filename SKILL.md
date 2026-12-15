@@ -4,7 +4,7 @@ description: Daily 30-second IT & AI news roast channel powered by real multi-so
 command: /it-roast-news
 ---
 
-# IT Roast News (`/it-roast-news`)
+# AI IT NEWS (`/it-roast-news`)
 
 Turn **real, verified daily IT & AI news** into punchy **30-second vertical roast videos** (`1080x1920`, `-16 LUFS`) narrated by your local Fireship voice clone (`mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16`).
 

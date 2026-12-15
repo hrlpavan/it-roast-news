@@ -17,7 +17,7 @@ struct ChyronView: View {
             // Top-right macOS 26.2 Liquid Glass network + voice credit pill
             HStack {
                 Spacer()
-                Text("IT ROAST NEWS  •  LIVE DATA  •  VOICE: FIRESHIP")
+                Text("AI IT NEWS  •  LIVE DATA  •  VOICE: FIRESHIP")
                     .font(.system(size: 16, weight: .semibold, design: .default))
                     .tracking(0.8)
                     .foregroundStyle(.white.opacity(0.96))
@@ -169,7 +169,7 @@ struct ChyronRendererApp {
             ChyronSpec(index: 3, tab: "SANDBOX ESCAPE", headline: "AFFECTS iOS 15.0 ALL THE WAY TO 27.3 RC", isAlert: true),
             ChyronSpec(index: 4, tab: "THE EXPLOIT", headline: "SIRI ACTIONS CHAINED WITH PHOTOSFILEPROVIDER", isAlert: false),
             ChyronSpec(index: 5, tab: "DATA EXPOSED", headline: "READ & WRITE MOBILE CONTAINERS, MEDIA, LIBRARY", isAlert: true),
-            ChyronSpec(index: 6, tab: "IT ROAST NEWS", headline: "SIRI HANDED OVER THE KEYS FOR A HOTDOG", isAlert: false),
+            ChyronSpec(index: 6, tab: "AI IT NEWS", headline: "SIRI HANDED OVER THE KEYS FOR A HOTDOG", isAlert: false),
         ]
 
         for spec in specs {

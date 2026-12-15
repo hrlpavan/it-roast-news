@@ -1,4 +1,4 @@
-# IT Roast News (`/it-roast-news`)
+# AI IT NEWS (`/it-roast-news`)
 
 An Antigravity AI skill that turns **real, live IT & AI sector news** into **30-second 4:3 (`1440x1080` @ 60fps) Fireship-style roast reels** with:
 
