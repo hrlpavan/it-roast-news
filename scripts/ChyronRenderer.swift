@@ -1,11 +1,18 @@
 import AppKit
+import Foundation
 import SwiftUI
 
-struct ChyronSpec {
+struct ChyronSpec: Decodable {
     let index: Int
     let tab: String
     let headline: String
     let isAlert: Bool
+}
+
+struct RenderJob: Decodable {
+    let outDir: String
+    let logoPath: String
+    let specs: [ChyronSpec]
 }
 
 struct ChyronView: View {
@@ -159,35 +166,51 @@ struct ChyronView: View {
 @main
 struct ChyronRendererApp {
     static func main() {
-        let outDir = "/Users/pavankumars/.gemini/antigravity/scratch/it-roast-news/output/assets"
-        let logoPath = "\(outDir)/valrend_logo_clean.png"
-        let logo = NSImage(contentsOfFile: logoPath)
+        let jobs: [RenderJob]
+        if CommandLine.arguments.count >= 2 {
+            let jobPath = URL(fileURLWithPath: CommandLine.arguments[1])
+            let data = try! Data(contentsOf: jobPath)
+            jobs = try! JSONDecoder().decode([RenderJob].self, from: data)
+        } else {
+            let outDir = "/Users/pavankumars/.gemini/antigravity/scratch/it-roast-news/output/assets"
+            jobs = [
+                RenderJob(
+                    outDir: outDir,
+                    logoPath: "\(outDir)/valrend_logo_clean.png",
+                    specs: [
+                        ChyronSpec(index: 1, tab: "BREAKING NEWS", headline: "APPLE GHOSTED RESEARCHER OVER iOS ZERO-DAY", isAlert: true),
+                        ChyronSpec(index: 2, tab: "GITHUB DROP", headline: "LOSTFNM/HOTD0G RELEASED PUBLICLY ON GITHUB", isAlert: false),
+                        ChyronSpec(index: 3, tab: "SANDBOX ESCAPE", headline: "AFFECTS iOS 15.0 ALL THE WAY TO 27.3 RC", isAlert: true),
+                        ChyronSpec(index: 4, tab: "THE EXPLOIT", headline: "SIRI ACTIONS CHAINED WITH PHOTOSFILEPROVIDER", isAlert: false),
+                        ChyronSpec(index: 5, tab: "DATA EXPOSED", headline: "READ & WRITE MOBILE CONTAINERS, MEDIA, LIBRARY", isAlert: true),
+                        ChyronSpec(index: 6, tab: "AI IT NEWS", headline: "SIRI HANDED OVER THE KEYS FOR A HOTDOG", isAlert: false),
+                    ]
+                )
+            ]
+        }
 
-        let specs = [
-            ChyronSpec(index: 1, tab: "BREAKING NEWS", headline: "APPLE GHOSTED RESEARCHER OVER iOS ZERO-DAY", isAlert: true),
-            ChyronSpec(index: 2, tab: "GITHUB DROP", headline: "LOSTFNM/HOTD0G RELEASED PUBLICLY ON GITHUB", isAlert: false),
-            ChyronSpec(index: 3, tab: "SANDBOX ESCAPE", headline: "AFFECTS iOS 15.0 ALL THE WAY TO 27.3 RC", isAlert: true),
-            ChyronSpec(index: 4, tab: "THE EXPLOIT", headline: "SIRI ACTIONS CHAINED WITH PHOTOSFILEPROVIDER", isAlert: false),
-            ChyronSpec(index: 5, tab: "DATA EXPOSED", headline: "READ & WRITE MOBILE CONTAINERS, MEDIA, LIBRARY", isAlert: true),
-            ChyronSpec(index: 6, tab: "AI IT NEWS", headline: "SIRI HANDED OVER THE KEYS FOR A HOTDOG", isAlert: false),
-        ]
+        for job in jobs {
+            let outDir = URL(fileURLWithPath: job.outDir, isDirectory: true)
+            try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
+            let logo = NSImage(contentsOfFile: job.logoPath)
 
-        for spec in specs {
-            let renderer = ImageRenderer(content: ChyronView(spec: spec, logo: logo))
-            renderer.scale = 1.0
-            renderer.isOpaque = false
-            guard let cgImg = renderer.cgImage else {
-                fputs("Failed to render chyron \(spec.index)\n", stderr)
-                exit(1)
+            for spec in job.specs {
+                let renderer = ImageRenderer(content: ChyronView(spec: spec, logo: logo))
+                renderer.scale = 1.0
+                renderer.isOpaque = false
+                guard let cgImg = renderer.cgImage else {
+                    fputs("Failed to render chyron \(spec.index)\n", stderr)
+                    exit(1)
+                }
+                let rep = NSBitmapImageRep(cgImage: cgImg)
+                guard let png = rep.representation(using: .png, properties: [:]) else {
+                    fputs("Failed to encode PNG \(spec.index)\n", stderr)
+                    exit(1)
+                }
+                let path = outDir.appendingPathComponent("swift_chyron_\(spec.index).png")
+                try! png.write(to: path)
+                print("Rendered \(path.path) (\(cgImg.width)x\(cgImg.height))")
             }
-            let rep = NSBitmapImageRep(cgImage: cgImg)
-            guard let png = rep.representation(using: .png, properties: [:]) else {
-                fputs("Failed to encode PNG \(spec.index)\n", stderr)
-                exit(1)
-            }
-            let path = "\(outDir)/swift_chyron_\(spec.index).png"
-            try! png.write(to: URL(fileURLWithPath: path))
-            print("Rendered \(path) (\(cgImg.width)x\(cgImg.height))")
         }
     }
 }

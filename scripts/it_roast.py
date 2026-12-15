@@ -267,6 +267,41 @@ def cmd_render(args: argparse.Namespace) -> None:
     print(f"Rendered {out_mp4} ({dur:.2f}s, 1080x1920)")
 
 
+def cmd_cleanup(args: argparse.Namespace) -> None:
+    """Discard generated MP4/WAV/ASS and downloaded B-roll video files to free disk space."""
+    import shutil
+
+    target = Path(args.dir).resolve()
+    if not target.exists():
+        print(f"Nothing to clean: {target} does not exist")
+        return
+
+    removed_files = 0
+    removed_dirs = 0
+    reclaimed_bytes = 0
+
+    for dir_name in ("broll", "movies"):
+        for d in target.rglob(dir_name):
+            if d.is_dir():
+                reclaimed_bytes += sum(f.stat().st_size for f in d.rglob("*") if f.is_file())
+                if not args.dry_run:
+                    shutil.rmtree(d, ignore_errors=True)
+                removed_dirs += 1
+
+    patterns = ("*.mp4", "*.wav", "*.raw.wav", "*.ass", "clean_bg_*", "clean_bg_concat.txt")
+    for pat in patterns:
+        for f in target.rglob(pat):
+            if f.is_file():
+                reclaimed_bytes += f.stat().st_size
+                if not args.dry_run:
+                    f.unlink(missing_ok=True)
+                removed_files += 1
+
+    mb = reclaimed_bytes / (1024 * 1024)
+    prefix = "[DRY RUN] " if args.dry_run else ""
+    print(f"{prefix}Cleaned {target}: {removed_files} files, {removed_dirs} dirs ({mb:.2f} MB freed)")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="IT Roast News daily 30s pipeline")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -290,6 +325,11 @@ def main() -> None:
     pr.add_argument("--bg", default="", help="Optional background video/image")
     pr.add_argument("--out", required=True)
     pr.set_defaults(func=cmd_render)
+
+    pc = sub.add_parser("cleanup", help="Discard rendered MP4/WAV/ASS and B-roll videos after upload")
+    pc.add_argument("--dir", default="/Users/pavankumars/.gemini/antigravity/scratch/it-roast-news/output", help="Target output directory to clean")
+    pc.add_argument("--dry-run", action="store_true", help="Report space to be freed without deleting")
+    pc.set_defaults(func=cmd_cleanup)
 
     args = p.parse_args()
     args.func(args)

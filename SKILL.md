@@ -39,11 +39,13 @@ Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1
 6. **Instagram Reels Publishing (`@valrendglobal`) & Viral Global Schedule:**
    - Upload to the **Reels** tab (`Original` aspect ratio so the `4:3` frame and chyron stay intact).
    - Write an **ultra-human, Turing-test-passed caption** with **zero em-dashes (`—`) or en-dashes (`–`)**, including `Voice credit: Fireship`.
-   - **4-Video Daily Viral Global Windows:** Space 4 distinct stories across peak global slots:
+   - **4-Video Daily Viral Global Windows:** Space 4 distinct stories across peak global slots (post Slot 1 immediately and schedule Reels 2–4 natively via Instagram's **Schedule content** toggle):
      1. **Slot 1 (US East Morning / EU Afternoon):** `14:00 UTC` (`19:30 IST`)
      2. **Slot 2 (US Prime / Global Peak):** `17:00 UTC` (`22:30 IST`)
      3. **Slot 3 (US West / Evening):** `21:00 UTC` (`02:30 IST`)
      4. **Slot 4 (APAC / India Morning):** `03:30 UTC` (`09:00 IST`)
+7. **Mandatory Post-Upload Disk Cleanup:**
+   - Immediately after verifying all 4 reels are published/scheduled on `@valrendglobal`, **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
 
 ## Quick Execution
 ```bash
@@ -51,12 +53,15 @@ PYTHON=/Users/pavankumars/.gemini/antigravity/scratch/voicebox/backend/venv/bin/
 SCRIPT=/Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/it_roast.py
 
 # 1. Fetch live global IT & AI news
-$PYTHON $SCRIPT fetch --limit 8 --out /tmp/it_news_digest.json
+$PYTHON $SCRIPT fetch --limit 12 --out /tmp/it_news_digest.json
 
 # 2. Generate Fireship voiceover
 $PYTHON $SCRIPT tts --text "<75-85 WORD VERIFIED ROAST SCRIPT>" --out ./roast_voice.wav
 
-# 3. Render SwiftUI chyrons + 4:3 60fps reel
-swiftc -O -parse-as-library /Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/ChyronRenderer.swift -o /tmp/ChyronRenderer && /tmp/ChyronRenderer
+# 3. Render SwiftUI chyrons (supports optional <chyron_jobs.json>) + 4:3 60fps reel
+swiftc -O -parse-as-library /Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/ChyronRenderer.swift -o /tmp/ChyronRenderer && /tmp/ChyronRenderer ./chyron_jobs.json
 $PYTHON /Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/build_hrl_reel.py
+
+# 4. After Instagram upload/scheduling is verified, discard local videos to free space
+$PYTHON $SCRIPT cleanup --dir /Users/pavankumars/.gemini/antigravity/scratch/it-roast-news/output
 ```
