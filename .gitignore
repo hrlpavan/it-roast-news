@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+output/
+*.mp4
+*.ass
+*.raw.wav
+!assets/fireship_ref.wav
+!assets/valrend_logo_clean.png
