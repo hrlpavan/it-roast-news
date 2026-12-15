@@ -46,9 +46,11 @@ Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1
      4. **Slot 4 (APAC / India Morning):** `03:30 UTC` (`09:00 IST`)
 7. **Mandatory Post-Upload Disk Cleanup:**
    - Immediately after verifying all 4 reels are published/scheduled on `@valrendglobal` (or LinkedIn Company Page), **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
-8. **LinkedIn Company Page Publishing (`Safari` + `osascript`):**
-   - When publishing to LinkedIn, post **ONLY** on the company page admin dashboard: `https://www.linkedin.com/company/143684970/admin/dashboard/` (never on the personal profile).
-   - Operate **Safari** via `osascript` (`do JavaScript` + macOS file chooser `Cmd+Shift+G` for the `.mp4` video upload), attach the `1440x1080` @ 60fps MP4 video and ultra-human zero-em-dash commentary (including `Voice credit: Fireship` and verified source facts), and schedule/publish across the global windows before running `cleanup`.
+8. **Immediate LinkedIn Company Page Cross-Post (`Safari` + `osascript`):**
+   - **As soon as each Reel is uploaded to Instagram (`@valrendglobal`)**, immediately upload the **exact same `1440x1080` @ 60fps video and zero-em-dash info** to the **Valrend Global LinkedIn Company Page** admin dashboard: `https://www.linkedin.com/company/143684970/admin/dashboard/` (never on the personal profile).
+   - Operate **Safari** via `osascript` (`do JavaScript` + macOS file chooser `Cmd+Shift+G` for the `.mp4` video upload) or the browser agent, and verify it appears on the Company Page before running `cleanup`.
+9. **Daily GitHub Auto-Update (`hrlpavan/it-roast-news`):**
+   - After verifying all Instagram & LinkedIn uploads for the day, write today's verified story links + Instagram Reel & LinkedIn Company Page URLs to `daily_logs/$(date +%F).md` inside `/Users/pavankumars/.gemini/config/skills/it-roast-news/`, then commit and push to `https://github.com/hrlpavan/it-roast-news` (`main`).
 
 ## Quick Execution
 ```bash
