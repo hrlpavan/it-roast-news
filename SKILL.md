@@ -1,56 +1,62 @@
 ---
 name: it-roast-news
-description: Daily 30-second IT & AI news roast channel powered by real multi-source tech data (Hacker News, Lobsters, Reddit, Ars Technica, TechCrunch) and a local Fireship MLX voice clone. Trigger with /it-roast-news or when asked to make a daily IT roast news video.
+description: Daily 30-second AI IT NEWS roast channel powered by real multi-source tech data (Hacker News, Lobsters, Reddit, Ars Technica, TechCrunch), a local Fireship MLX voice clone, SwiftUI macOS 26.2 Liquid Glass chyrons, and Instagram Reels publishing. Trigger with /it-roast-news or when asked to make a daily AI IT NEWS video.
 command: /it-roast-news
 ---
 
 # AI IT NEWS (`/it-roast-news`)
 
-Turn **real, verified daily IT & AI news** into punchy **30-second vertical roast videos** (`1080x1920`, `-16 LUFS`) narrated by your local Fireship voice clone (`mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16`).
+Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1080` @ 60fps) roast reels** narrated by your local Fireship voice clone (`mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16`) with a native SwiftUI macOS 26.2 Liquid Glass broadcast chyron.
 
 ## Environment & Assets
 - **Skill dir:** `/Users/pavankumars/.gemini/config/skills/it-roast-news`
 - **Pipeline script:** `/Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/it_roast.py`
+- **SwiftUI Chyron Renderer:** `/Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/ChyronRenderer.swift`
+- **4:3 Reel Compositor:** `/Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/build_hrl_reel.py`
 - **Fireship reference audio:** `/Users/pavankumars/.gemini/config/skills/it-roast-news/assets/fireship_ref.wav`
-- **Python venv (MLX + Qwen3-TTS):** `/Users/pavankumars/.gemini/antigravity/scratch/voicebox/backend/venv/bin/python`
+- **Transparent Valrend logo:** `/Users/pavankumars/.gemini/config/skills/it-roast-news/assets/valrend_logo_clean.png`
+- **Python venv (MLX + Qwen3-TTS + Whisper):** `/Users/pavankumars/.gemini/antigravity/scratch/voicebox/backend/venv/bin/python`
 - **Output directory (default):** `/Users/pavankumars/.gemini/antigravity/scratch/it-roast-news/output`
 
-## Accuracy & Script Rules (MANDATORY)
+## Accuracy, Design & Editing Rules (MANDATORY)
 1. **Zero Hallucinated Data:** Every company name, version number, outage stat, valuation, or benchmark in the script MUST come from the live `fetch` output or a verified source URL read in the current session.
 2. **30-Second Pacing (`75–85` words):**
    - **0–4s (Hook):** Deadpan or sarcastic cold open naming the real event/company.
    - **4–22s (Verified Facts + Roast):** 2–3 crisp sentences with exact numbers/details from the fetched story + dry developer humor.
-   - **22–30s (Punchline):** Short, memorable closer that loops cleanly back to the hook.
-3. **Pronunciation for TTS:** Write acronyms/numbers the way they're spoken when needed (e.g., `"GPT 5.2"`, `"1.2 billion dollars"`, `"Kubernetes"`). Avoid markdown, emojis, or URLs in the spoken script.
+   - **22–30s (Punchline):** Short, memorable closer.
+3. **4:3 Broadcast Visuals (Zero Green Screen, Zero Repeats):**
+   - Render at **`1440x1080` @ 60fps** (`4:3`).
+   - Use **8–10 unique, non-repeating movie/keynote/tech B-roll slices** downloaded via `yt-dlp --download-sections "*start-end"` (never green-screen templates, never AI slop).
+   - Keep background cuts crisp (no `zoomin` warping on the HUD).
+4. **macOS 26.2 Liquid Glass SwiftUI Chyron:**
+   - Render overlays with `ChyronRenderer.swift` (`swiftc -O -parse-as-library`):
+     - **Top-right `Capsule()` pill:** `AI IT NEWS  •  LIVE DATA  •  VOICE: FIRESHIP` (ultra-translucent glass).
+     - **Lower-third Apple HIG stack:** Flush-aligned `Capsule()` topic tab (`BREAKING NEWS`, `GITHUB DROP`, etc., zero status dot) + frosted pearl-glass `.continuous` bar with bold SF Pro headline and transparent Valrend logo (`valrend_logo_clean.png`).
+   - Cross-dissolve chyron topic changes with a `0.20s` alpha fade (`fade=t=in/out:alpha=1`).
+5. **Whisper-Anchored 1–3 Word Captions:**
+   - Anchor sentence boundaries via `mlx_audio.stt` (`openai/whisper-base`) + `ffmpeg silencedetect`.
+   - Use **1–3 word info-driven chunks** in `Open Sans` (`Spacing=-1.2`, zero outline/glow, `#FFFFFF` bold focal words, `#BCB8B2` lead-ins, **first letter always capitalized**), weighted by spoken syllable count.
+6. **Instagram Reels Publishing (`@valrendglobal`) & Viral Global Schedule:**
+   - Upload to the **Reels** tab (`Original` aspect ratio so the `4:3` frame and chyron stay intact).
+   - Write an **ultra-human, Turing-test-passed caption** with **zero em-dashes (`—`) or en-dashes (`–`)**, including `Voice credit: Fireship`.
+   - **4-Video Daily Viral Global Windows:** Space 4 distinct stories across peak global slots:
+     1. **Slot 1 (US East Morning / EU Afternoon):** `14:00 UTC` (`19:30 IST`)
+     2. **Slot 2 (US Prime / Global Peak):** `17:00 UTC` (`22:30 IST`)
+     3. **Slot 3 (US West / Evening):** `21:00 UTC` (`02:30 IST`)
+     4. **Slot 4 (APAC / India Morning):** `03:30 UTC` (`09:00 IST`)
 
-## Step-by-Step Execution
-
-### 1. Fetch Live IT News
+## Quick Execution
 ```bash
 PYTHON=/Users/pavankumars/.gemini/antigravity/scratch/voicebox/backend/venv/bin/python
 SCRIPT=/Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/it_roast.py
 
-$PYTHON $SCRIPT fetch --limit 6 --out /tmp/it_news_digest.json
-```
-Review the top stories across Hacker News, Lobsters, `r/programming`, `r/technology`, Ars Technica, and TechCrunch. Pick the juiciest, most verifiable story (or top 2–3 quick hits) and, if needed, fetch the article URL or use `search_web` to verify exact numbers before writing the script.
+# 1. Fetch live global IT & AI news
+$PYTHON $SCRIPT fetch --limit 8 --out /tmp/it_news_digest.json
 
-### 2. Generate the Fireship Voiceover
-```bash
-$PYTHON $SCRIPT tts \
-  --text "<75-85 WORD VERIFIED ROAST SCRIPT>" \
-  --out "$HOME/.gemini/antigravity/scratch/it-roast-news/output/roast_$(date +%F).wav"
-```
-Confirm the printed duration is **26–33 seconds**. If it's too long or short, tighten the script and re-run `tts`.
+# 2. Generate Fireship voiceover
+$PYTHON $SCRIPT tts --text "<75-85 WORD VERIFIED ROAST SCRIPT>" --out ./roast_voice.wav
 
-### 3. Render the 1080x1920 Video
-```bash
-$PYTHON $SCRIPT render \
-  --audio "$HOME/.gemini/antigravity/scratch/it-roast-news/output/roast_$(date +%F).wav" \
-  --headline "<SHORT 3-6 WORD HEADLINE>" \
-  --text "<SAME SPOKEN SCRIPT>" \
-  --out "$HOME/.gemini/antigravity/scratch/it-roast-news/output/roast_$(date +%F).mp4"
+# 3. Render SwiftUI chyrons + 4:3 60fps reel
+swiftc -O -parse-as-library /Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/ChyronRenderer.swift -o /tmp/ChyronRenderer && /tmp/ChyronRenderer
+$PYTHON /Users/pavankumars/.gemini/config/skills/it-roast-news/scripts/build_hrl_reel.py
 ```
-Optional: pass `--bg /path/to/background.mp4` (screen recording, terminal b-roll, or stock loop) to replace the default dark tech grid background.
-
-### 4. Verify Before Delivering
-Run `ffprobe` on the final `.mp4` to confirm non-zero video + audio streams and `26–33s` duration, then share the file link and the exact source URLs used for fact-checking.
