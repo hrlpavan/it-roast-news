@@ -38,7 +38,7 @@ Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1
    - Use **1–3 word info-driven chunks** in `Open Sans` (`Spacing=-1.2`, zero outline/glow, `#FFFFFF` bold focal words, `#BCB8B2` lead-ins, **first letter always capitalized**), weighted by spoken syllable count.
 6. **7-Slot Daily Viral Global Schedule & All-Platform Publishing (`Poster` First, Then `Reel`):**
    - **Order per slot:** Publish/schedule the **`4:5` Liquid Glass Poster** first, then the **`4:3` (`1440x1080` @ 60fps) Reel** (`Original` framing on Instagram Reels).
-   - Write an **ultra-human, Turing-test-passed caption** with **zero em-dashes (`—`) or en-dashes (`–`)**, including `Voice credit: Fireship` on Reels.
+   - Write a **viral, relatable, trend-aligned caption** matched to the exact story angle and current dev/AI trend, with **zero em-dashes (`—`) or en-dashes (`–`)**, a comment-driving hook, and `Voice credit: Fireship` on Reels.
    - **7 Daily Viral Windows (`Asia/Kolkata`, fresh daily primary-source news across AI, Security, Cloud & Infra, Systems & OS, Languages & Frameworks, Hardware & Chips):**
      1. **Early Morning 1:** `06:30 AM IST` (`01:00 UTC`)
      2. **Early Morning 2:** `07:30 AM IST` (`02:00 UTC`)
