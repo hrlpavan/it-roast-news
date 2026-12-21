@@ -47,7 +47,7 @@ Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1
      5. **Evening 1:** `07:00 PM IST` (`13:30 UTC`)
      6. **Evening 2:** `08:30 PM IST` (`15:00 UTC`)
      7. **Evening 3:** `10:00 PM IST` (`16:30 UTC`)
-   - **Active Platforms & Browser Routing:** Instagram (`@valrendglobal`), LinkedIn Company Page (`143684970`), and Threads (`@hrl_pavan07`) via **Safari**; X (`@ValrendGlobal`) and Bluesky (`@valrend.com`) via **Built-in Browser**.
+   - **Active Platforms & Browser Routing:** Instagram (`@valrendglobal`), LinkedIn Company Page (`143684970`), and Threads (`@hrl_pavan07`) via **Safari**; X (`@ValrendGlobal`) via **Built-in Browser**. (Bluesky removed from active publishing. See [EFFICIENCY_RUNBOOK.md](./EFFICIENCY_RUNBOOK.md) for fast Safari automation, React handler rules, and B-roll checks.)
 7. **Mandatory Cross-Verify-Before-Discard Disk Cleanup:**
    - **Never discard before cross-verifying:** Confirm the live or scheduled URL on every target platform first, then immediately **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
 8. **Immediate LinkedIn Company Page Cross-Post (`Safari` + `osascript`):**
