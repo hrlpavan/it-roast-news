@@ -36,18 +36,12 @@ Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1
 5. **Whisper-Anchored 1–3 Word Captions:**
    - Anchor sentence boundaries via `mlx_audio.stt` (`openai/whisper-base`) + `ffmpeg silencedetect`.
    - Use **1–3 word info-driven chunks** in `Open Sans` (`Spacing=-1.2`, zero outline/glow, `#FFFFFF` bold focal words, `#BCB8B2` lead-ins, **first letter always capitalized**), weighted by spoken syllable count.
-6. **7-Slot Daily Viral Global Schedule & All-Platform Publishing (`Poster` First, Then `Reel`):**
-   - **Order per slot:** Publish/schedule the **`4:5` Liquid Glass Poster** first, then the **`4:3` (`1440x1080` @ 60fps) Reel** (`Original` framing on Instagram Reels).
+6. **Paused / Single-Channel Policy (Updated 2026-12-22):**
+   - **Auto-posting is PAUSED** as of `2026-12-22`.
+   - **Active cadence going forward:** **1 post per day only**, published strictly to the **Valrend Global LinkedIn Company Page (`143684970`)** — never on the personal profile.
+   - **Paused channels:** Instagram (`@valrendglobal`), Threads (`@hrl_pavan07`), and X (`@ValrendGlobal`) are paused. Bluesky remains removed.
    - Write a **viral, relatable, trend-aligned caption** matched to the exact story angle and current dev/AI trend, with **zero em-dashes (`—`) or en-dashes (`–`)**, a comment-driving hook, and `Voice credit: Fireship` on Reels.
-   - **7 Daily Viral Windows (`Asia/Kolkata`, fresh daily primary-source news across AI, Security, Cloud & Infra, Systems & OS, Languages & Frameworks, Hardware & Chips):**
-     1. **Early Morning 1:** `06:30 AM IST` (`01:00 UTC`)
-     2. **Early Morning 2:** `07:30 AM IST` (`02:00 UTC`)
-     3. **Early Morning 3:** `08:30 AM IST` (`03:00 UTC`)
-     4. **Lunch Break:** `01:00 PM IST` (`07:30 UTC`)
-     5. **Evening 1:** `07:00 PM IST` (`13:30 UTC`)
-     6. **Evening 2:** `08:30 PM IST` (`15:00 UTC`)
-     7. **Evening 3:** `10:00 PM IST` (`16:30 UTC`)
-   - **Active Platforms & Browser Routing:** Instagram (`@valrendglobal`), LinkedIn Company Page (`143684970`), and Threads (`@hrl_pavan07`) via **Safari**; X (`@ValrendGlobal`) via **Built-in Browser**. (Bluesky removed from active publishing. See [EFFICIENCY_RUNBOOK.md](./EFFICIENCY_RUNBOOK.md) for fast Safari automation, React handler rules, and B-roll checks.)
+   - See [EFFICIENCY_RUNBOOK.md](./EFFICIENCY_RUNBOOK.md) for fast Safari automation, React/Ember handler rules, and B-roll checks.
 7. **Mandatory Cross-Verify-Before-Discard Disk Cleanup:**
    - **Never discard before cross-verifying:** Confirm the live or scheduled URL on every target platform first, then immediately **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
 8. **Immediate LinkedIn Company Page Cross-Post (`Safari` + `osascript`):**
