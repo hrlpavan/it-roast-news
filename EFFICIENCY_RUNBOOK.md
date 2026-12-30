@@ -2,14 +2,15 @@
 
 Practical self-improvement rules learned from the 2026-12-21 Evening Wave run. Read this alongside `SKILL.md` before executing any wave so future runs stay fast, reliable, and retry-free.
 
-## 1. Active Platform List (Updated 2026-12-22 — Auto-Post Paused, Company Page Only)
-- **Active (1 post/day only, auto-post paused today):**
+## 1. Active Platform List (Updated 2026-12-30 — LinkedIn Company Page Only, No Instagram)
+- **Active:**
   - LinkedIn Company Page (`143684970`) via **Safari (`do JavaScript`, lock-screen safe, `no_system_events: true`)**
+- **Removed (Do NOT open or post):**
+  - Instagram (`@valrendglobal`) — banned/removed as of `2026-12-30`.
+  - Bluesky (`@valrend.com`) — removed.
 - **Paused:**
-  - Instagram (`@valrendglobal`)
   - Threads (`@hrl_pavan07`)
   - X (`@ValrendGlobal`)
-- **Removed:** Bluesky (`@valrend.com`) is removed from active publishing. Do **not** open, post to, or retry Bluesky.
 
 ## 2. Fast Media Pipeline Rules
 - **Separate TTS from `ffmpeg` encoding:** Generate all slot voiceovers (`roast_voice.wav`) in a single Python process that loads `Qwen3-TTS` once, *before* running `libx264` 1440×1080 @ 60fps encodes. Do not contend MLX with multi-threaded `ffmpeg`.
@@ -62,6 +63,6 @@ Practical self-improvement rules learned from the 2026-12-21 Evening Wave run. R
 2. Fetch fresh news (`it_roast.py fetch --limit 12`), read primary sources (or `search_web` on `403`/`405`).
 3. Generate all TTS `.wav` files in one batched model load before encoding `.mp4` reels.
 4. Download B-roll clips, verify sizes (`> 50 KB`) and frames (zero watermarks) before rendering.
-5. Publish/schedule **1 post per day** strictly to the **Valrend Global LinkedIn Company Page (`143684970`)** only (auto-posting is paused as of 2026-12-22; IG, Threads, and X are paused).
+5. Publish/schedule strictly to the **Valrend Global LinkedIn Company Page (`143684970`)** only (no Instagram, Threads, X, or Bluesky).
 6. Cross-verify every live/scheduled URL before running `it_roast.py cleanup`.
 7. Update `posts_ledger.json` and `daily_logs/<date>.md`, then commit & push `hrlpavan/it-roast-news` (`main`).

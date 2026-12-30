@@ -1,6 +1,6 @@
 ---
 name: it-roast-news
-description: Daily 30-second AI IT NEWS roast channel powered by real multi-source tech data (Hacker News, Lobsters, Reddit, Ars Technica, TechCrunch), a local Fireship MLX voice clone, SwiftUI macOS 26.2 Liquid Glass chyrons, and Instagram Reels publishing. Trigger with /it-roast-news or when asked to make a daily AI IT NEWS video.
+description: Daily 30-second AI IT NEWS roast channel powered by real multi-source tech data (Hacker News, Lobsters, Reddit, Ars Technica, TechCrunch), a local Fireship MLX voice clone, SwiftUI macOS 26.2 Liquid Glass chyrons, and LinkedIn Company Page publishing. Trigger with /it-roast-news or when asked to make a daily AI IT NEWS video.
 command: /it-roast-news
 ---
 
@@ -36,19 +36,18 @@ Turn **real, verified global IT & AI news** into punchy **30-second 4:3 (`1440x1
 5. **Whisper-Anchored 1–3 Word Captions:**
    - Anchor sentence boundaries via `mlx_audio.stt` (`openai/whisper-base`) + `ffmpeg silencedetect`.
    - Use **1–3 word info-driven chunks** in `Open Sans` (`Spacing=-1.2`, zero outline/glow, `#FFFFFF` bold focal words, `#BCB8B2` lead-ins, **first letter always capitalized**), weighted by spoken syllable count.
-6. **Paused / Single-Channel Policy (Updated 2026-12-22):**
-   - **Auto-posting is PAUSED** as of `2026-12-22`.
-   - **Active cadence going forward:** **1 post per day only**, published strictly to the **Valrend Global LinkedIn Company Page (`143684970`)** — never on the personal profile.
-   - **Paused channels:** Instagram (`@valrendglobal`), Threads (`@hrl_pavan07`), and X (`@ValrendGlobal`) are paused. Bluesky remains removed.
-   - Write a **viral, relatable, trend-aligned caption** matched to the exact story angle and current dev/AI trend, with **zero em-dashes (`—`) or en-dashes (`–`)**, a comment-driving hook, and `Voice credit: Fireship` on Reels.
+6. **LinkedIn Company Page Only (Updated 2026-12-30):**
+   - **Active channel:** Publish strictly to the **Valrend Global LinkedIn Company Page (`143684970`)** (`https://www.linkedin.com/company/143684970/admin/dashboard/`) — never on the personal profile.
+   - **Removed:** Instagram (`@valrendglobal`) is banned/removed — do **not** open, upload to, or schedule on Instagram. Threads (`@hrl_pavan07`), X (`@ValrendGlobal`), and Bluesky remain inactive/removed.
+   - Write a **viral, relatable, trend-aligned caption** matched to the exact story angle and current dev/AI trend, with **zero em-dashes (`—`) or en-dashes (`–`)**, a comment-driving hook, and `Voice credit: Fireship`.
    - See [EFFICIENCY_RUNBOOK.md](./EFFICIENCY_RUNBOOK.md) for fast Safari automation, React/Ember handler rules, and B-roll checks.
 7. **Mandatory Cross-Verify-Before-Discard Disk Cleanup:**
-   - **Never discard before cross-verifying:** Confirm the live or scheduled URL on every target platform first, then immediately **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
-8. **Immediate LinkedIn Company Page Cross-Post (`Safari` + `osascript`):**
-   - **As soon as each Reel is uploaded to Instagram (`@valrendglobal`)**, immediately upload the **exact same `1440x1080` @ 60fps video and zero-em-dash info** to the **Valrend Global LinkedIn Company Page** admin dashboard: `https://www.linkedin.com/company/143684970/admin/dashboard/` (never on the personal profile).
-   - Operate **Safari** via `osascript` (`do JavaScript` + macOS file chooser `Cmd+Shift+G` for the `.mp4` video upload) or the browser agent, and verify it appears on the Company Page before running `cleanup`.
+   - **Never discard before cross-verifying:** Confirm the live or scheduled URL on the LinkedIn Company Page first, then immediately **discard all rendered `.mp4`, `.wav`, `.ass`, and downloaded B-roll video files from disk** (`$PYTHON $SCRIPT cleanup --dir <work_dir>`) so local Mac storage stays clean.
+8. **LinkedIn Company Page Posting (`Safari` + `osascript`):**
+   - Upload the `1440x1080` @ 60fps video and zero-em-dash caption directly to the **Valrend Global LinkedIn Company Page** admin dashboard: `https://www.linkedin.com/company/143684970/admin/dashboard/` (never on the personal profile).
+   - Operate **Safari** via `osascript` (`do JavaScript` + `DataTransfer` / macOS file chooser `Cmd+Shift+G` for the `.mp4` video upload) or the browser agent, and verify it appears on the Company Page before running `cleanup`.
 9. **Daily GitHub Auto-Update (`hrlpavan/it-roast-news`):**
-   - After verifying all Instagram & LinkedIn uploads for the day, write today's verified story links + Instagram Reel & LinkedIn Company Page URLs to `daily_logs/$(date +%F).md` inside `/Users/pavankumars/.gemini/config/skills/it-roast-news/`, then commit and push to `https://github.com/hrlpavan/it-roast-news` (`main`).
+   - After verifying all LinkedIn Company Page uploads for the day, write today's verified story links + LinkedIn Company Page URLs to `daily_logs/$(date +%F).md` inside `/Users/pavankumars/.gemini/config/skills/it-roast-news/`, then commit and push to `https://github.com/hrlpavan/it-roast-news` (`main`).
 
 ## Quick Execution
 ```bash
